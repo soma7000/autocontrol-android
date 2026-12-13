@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">АвтоКонтроль</string>
+    <string name="header_title_main">Мой автомобиль</string>
+
+    <string name="car_name">Lada Vesta</string>
+    <string name="car_plate">А 123 ВС 77</string>
+    <string name="car_no_plate">Без номера</string>
+    <string name="seed_vin">XTA218050M1234567</string>
+    <string name="seed_engine">1.6 л, 106 л.с.</string>
+    <string name="seed_transmission">Механическая</string>
+    <string name="seed_fuel">Бензин</string>
+    <string name="seed_color">Синий</string>
+    <string name="action_garage">Гараж</string>
+    <string name="dialog_garage_title">Мой гараж</string>
+    <string name="dialog_garage_subtitle">Выберите автомобиль или добавьте новый</string>
+    <string name="action_add_car">Добавить автомобиль</string>
+    <string name="action_add">Добавить</string>
+    <string name="dialog_add_car_title">Новый автомобиль</string>
+    <string name="dialog_add_car_subtitle">Заполните данные автомобиля</string>
+    <string name="garage_car_details">%1$s · %2$s</string>
+    <string name="label_car_name">Название автомобиля</string>
+    <string name="label_car_plate">Госномер</string>
+    <string name="label_car_mileage">Пробег</string>
+    <string name="hint_car_name">Например, Lada Vesta</string>
+    <string name="hint_car_plate">Например, А 123 ВС 77</string>
+    <string name="hint_car_mileage">0</string>
+    <string name="error_car_name">Введите название автомобиля</string>
+    <string name="toast_car_added">Автомобиль добавлен</string>
+    <string name="add_car_profile_hint">Год, VIN и технические данные можно заполнить в профиле автомобиля.</string>
+
+    <string name="profile_title">Профиль автомобиля</string>
+    <string name="profile_section_main">Основные данные</string>
+    <string name="profile_section_tech">Технические данные</string>
+    <string name="profile_current">Текущий</string>
+    <string name="label_car_year">Год выпуска</string>
+    <string name="label_car_vin">VIN</string>
+    <string name="label_car_engine">Двигатель</string>
+    <string name="label_car_transmission">Коробка передач</string>
+    <string name="label_car_fuel">Топливо</string>
+    <string name="label_car_color">Цвет</string>
+    <string name="hint_car_year">2018</string>
+    <string name="hint_car_vin">17 символов</string>
+    <string name="hint_car_engine">1.6 л, 106 л.с.</string>
+    <string name="hint_car_transmission">Механическая</string>
+    <string name="hint_car_fuel">Бензин</string>
+    <string name="hint_car_color">Синий</string>
+    <string name="error_car_year">Введите год от 1900 до 2100</string>
+    <string name="toast_profile_saved">Профиль сохранён</string>
+
+    <string name="reminder_title">Напоминание о ТО</string>
+    <string name="reminder_enabled">Включено · за %1$s км</string>
+    <string name="reminder_enabled_no_permission">Включено · разрешите уведомления</string>
+    <string name="reminder_disabled">Напоминания выключены</string>
+    <string name="reminder_settings">Настроить</string>
+    <string name="dialog_reminder_title">Напоминание о ТО</string>
+    <string name="dialog_reminder_subtitle">Настроим уведомление о ближайшем обслуживании</string>
+    <string name="reminder_switch">Включить напоминания</string>
+    <string name="reminder_ahead">Напомнить заранее</string>
+    <string name="reminder_hint">Уведомление появится, когда до обслуживания останется выбранное количество километров.</string>
+    <string name="reminder_threshold_value">%1$s км</string>
+    <string name="toast_reminder_saved">Напоминание сохранено</string>
+    <string name="toast_notifications_denied">Разрешите уведомления в настройках телефона</string>
+    <string name="notification_channel_name">Напоминания об обслуживании</string>
+    <string name="notification_channel_description">Уведомления о сроках технического обслуживания</string>
+    <string name="notification_title">Пора на ТО — %1$s</string>
+    <string name="notification_text_overdue">%1$s · просрочено на %2$s км</string>
+    <string name="notification_text_soon">%1$s · осталось %2$s км</string>
+
+    <string name="history_title">История обслуживания</string>
+    <string name="history_section">История работ</string>
+    <string name="history_empty_title">Пока нет записей</string>
+    <string name="history_empty_subtitle">Отметьте работу выполненной на главном экране — запись появится здесь.</string>
+    <string name="history_empty_filter_title">По этому фильтру записей нет</string>
+    <string name="history_empty_filter_subtitle">Выберите другую категорию работ.</string>
+    <string name="records_count">Записей: %1$d</string>
+    <string name="label_records">Записей</string>
+    <string name="filter_all">Все</string>
+    <string name="history_record_details">%1$s · %2$s</string>
+    <string name="action_history">История обслуживания</string>
+    <string name="health_title">Состояние</string>
+    <string name="health_content_desc">Состояние: %1$d%%</string>
+    <string name="mileage_title">Пробег</string>
+    <string name="mileage_value">%1$s км</string>
+    <string name="next_service_short">До ТО</string>
+    <string name="next_service_value">%1$s км</string>
+    <string name="next_service_overdue">Просрочено на %1$s км</string>
+    <string name="next_service_today">Пора заменить</string>
+
+    <string name="section_maintenance">Регламентные работы</string>
+    <string name="counter_attention">%1$d из %2$d</string>
+    <string name="counter_all_ok">Все в норме</string>
+
+    <string name="status_overdue">Просрочено</string>
+    <string name="status_soon">Скоро</string>
+    <string name="status_ok">В норме</string>
+
+    <string name="due_overdue">Просрочено на %1$s км</string>
+    <string name="due_soon">Осталось %1$s км</string>
+    <string name="due_ok">Через %1$s км</string>
+    <string name="due_today">Пора заменить</string>
+
+    <string name="service_oil">Моторное масло</string>
+    <string name="service_oil_hint">Замена каждые 10 000 км</string>
+    <string name="service_brakes">Тормозные колодки</string>
+    <string name="service_brakes_hint">Проверка каждые 10 000 км</string>
+    <string name="service_filter">Воздушный фильтр</string>
+    <string name="service_filter_hint">Замена каждые 20 000 км</string>
+    <string name="service_tires">Шины и сезонная замена</string>
+    <string name="service_tires_hint">Контроль каждые 20 000 км</string>
+    <string name="service_inspection">Технический осмотр</string>
+    <string name="service_inspection_hint">Плановое ТО каждые 10 000 км</string>
+
+    <string name="alert_title_overdue">Просрочено: %1$s</string>
+    <string name="alert_title_soon">Скоро потребуется обслуживание</string>
+    <string name="alert_subtitle_overdue">Просрочено на %1$s км</string>
+    <string name="alert_subtitle_soon">%1$s · осталось %2$s км</string>
+    <string name="alert_subtitle_today">%1$s · пора заменить</string>
+    <string name="alert_action">Отметить выполненным</string>
+
+    <string name="all_done_title">Все работы выполнены</string>
+    <string name="all_done_subtitle">Автомобиль в порядке и готов к поездке</string>
+    <string name="hint_tap_task">Нажмите на работу, чтобы отметить её выполненной</string>
+
+    <string name="action_update_mileage">Обновить пробег</string>
+    <string name="action_reset">Сбросить отметки</string>
+    <string name="footer_saved">Данные сохраняются на устройстве</string>
+
+    <string name="dialog_mileage_title">Текущий пробег</string>
+    <string name="dialog_mileage_hint">Введите пробег в километрах</string>
+    <string name="dialog_mileage_current">Сейчас: %1$s км</string>
+    <string name="action_save">Сохранить</string>
+    <string name="error_mileage">Введите число от 0 до 999 999</string>
+    <string name="toast_mileage_updated">Пробег обновлён</string>
+    <string name="toast_reset">Отметки сброшены</string>
+    <string name="toast_service_done">«%1$s» отмечено выполненным</string>
+
+    <string name="author_screen_title">Об авторе</string>
+    <string name="author_about_project">О проекте</string>
+    <string name="author_name">Баканов Григорий Артурович</string>
+    <string name="author_group">Группа 404-ИС</string>
+    <string name="author_discipline">МДК.01.03 · Разработка мобильных приложений</string>
+    <string name="author_project_text">Индивидуальный проект на тему «Приложение для контроля технического состояния и обслуживания автомобиля» по дисциплине «МДК.01.03. Разработка мобильных приложений».\n\nПроект подготовил студент Баканов Григорий Артурович группы 404-ИС.\nРуководитель проекта Кусков Ф. В.</string>
+    <string name="author_back">Назад</string>
+    <string name="author_footer">Индивидуальный проект · 2026</string>
+
+    <string name="content_desc_info">Об авторе</string>
+    <string name="content_desc_back">Назад</string>
+    <string name="content_desc_car">Иконка автомобиля</string>
+    <string name="content_desc_warning">Внимание</string>
+    <string name="content_desc_success">Готово</string>
+    <string name="content_desc_close">Закрыть</string>
+    <string name="content_desc_history">История обслуживания</string>
+    <string name="content_desc_edit_car">Профиль автомобиля</string>
+</resources>

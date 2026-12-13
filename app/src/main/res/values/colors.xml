@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_900">#0B1220</color>
+    <color name="navy_700">#1E3A8A</color>
+    <color name="blue_500">#2563EB</color>
+    <color name="blue_600">#1D4ED8</color>
+    <color name="blue_light">#93C5FD</color>
+    <color name="blue_soft">#EAF1FF</color>
+
+    <color name="background">#F6F8FC</color>
+    <color name="screen_top">#FAFBFE</color>
+    <color name="screen_bottom">#EEF3FF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#F8FAFC</color>
+    <color name="slate_soft">#F1F5F9</color>
+    <color name="card_stroke">#E8EEF8</color>
+    <color name="divider">#EEF2F7</color>
+    <color name="sheet_handle">#DCE4EF</color>
+
+    <color name="attention_dark">#E4EAF4</color>
+    <color name="attention_soft">#EFF4FC</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#5B6B82</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="white">#FFFFFF</color>
+
+    <color name="white_12">#1FFFFFFF</color>
+    <color name="white_16">#29FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_60">#99FFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+</resources>

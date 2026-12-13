@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.AutoControl.Sheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_sheet_handle" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dialog_mileage_title"
+                android:textAppearance="@style/TextAppearance.AutoControl.SheetTitle" />
+
+            <TextView
+                android:id="@+id/dialogMileageCurrent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/dialog_mileage_current"
+                android:textAppearance="@style/TextAppearance.AutoControl.SheetSubtitle" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnCloseMileage"
+            style="@style/Widget.AutoControl.SheetClose"
+            android:contentDescription="@string/content_desc_close"
+            android:src="@drawable/ic_close" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/label_car_mileage"
+        android:textAppearance="@style/TextAppearance.AutoControl.DialogLabel" />
+
+    <EditText
+        android:id="@+id/mileageInput"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_input"
+        android:digits="0123456789"
+        android:gravity="center_vertical"
+        android:hint="@string/dialog_mileage_hint"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        android:maxLength="6"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:selectAllOnFocus="true"
+        android:singleLine="true"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_muted"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnSaveMileage"
+        style="@style/Widget.AutoControl.Button.Primary"
+        android:layout_marginTop="20dp"
+        android:drawableStart="@drawable/ic_check"
+        android:text="@string/action_save" />
+</LinearLayout>

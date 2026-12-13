@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.AutoControl.Sheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_sheet_handle" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dialog_add_car_title"
+                android:textAppearance="@style/TextAppearance.AutoControl.SheetTitle" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/dialog_add_car_subtitle"
+                android:textAppearance="@style/TextAppearance.AutoControl.SheetSubtitle" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnCloseAddCar"
+            style="@style/Widget.AutoControl.SheetClose"
+            android:contentDescription="@string/content_desc_close"
+            android:src="@drawable/ic_close" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/label_car_name"
+        android:textAppearance="@style/TextAppearance.AutoControl.DialogLabel" />
+
+    <EditText
+        android:id="@+id/addCarName"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_input"
+        android:gravity="center_vertical"
+        android:hint="@string/hint_car_name"
+        android:importantForAutofill="no"
+        android:inputType="textCapWords"
+        android:maxLines="1"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:singleLine="true"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_muted"
+        android:textSize="16sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_car_plate"
+        android:textAppearance="@style/TextAppearance.AutoControl.DialogLabel" />
+
+    <EditText
+        android:id="@+id/addCarPlate"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_input"
+        android:gravity="center_vertical"
+        android:hint="@string/hint_car_plate"
+        android:importantForAutofill="no"
+        android:inputType="textCapCharacters"
+        android:maxLength="12"
+        android:maxLines="1"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:singleLine="true"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_muted"
+        android:textSize="16sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_car_mileage"
+        android:textAppearance="@style/TextAppearance.AutoControl.DialogLabel" />
+
+    <EditText
+        android:id="@+id/addCarMileage"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_input"
+        android:digits="0123456789"
+        android:gravity="center_vertical"
+        android:hint="@string/hint_car_mileage"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        android:maxLength="6"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:selectAllOnFocus="true"
+        android:singleLine="true"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_muted"
+        android:textSize="16sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/add_car_profile_hint"
+        android:textAppearance="@style/TextAppearance.AutoControl.Caption" />
+
+    <Button
+        android:id="@+id/btnSaveCar"
+        style="@style/Widget.AutoControl.Button.Primary"
+        android:layout_marginTop="16dp"
+        android:drawableStart="@drawable/ic_add"
+        android:text="@string/action_add" />
+</LinearLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="card_padding">18dp</dimen>
+    <dimen name="card_radius">24dp</dimen>
+    <dimen name="card_gap">14dp</dimen>
+
+    <dimen name="header_horizontal_padding">20dp</dimen>
+    <dimen name="header_icon_size">44dp</dimen>
+    <dimen name="header_button_size">44dp</dimen>
+
+    <dimen name="row_icon_size">42dp</dimen>
+
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="chip_horizontal_padding">9dp</dimen>
+    <dimen name="chip_vertical_padding">5dp</dimen>
+
+</resources>
