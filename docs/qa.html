@@ -816,7 +816,8 @@ const knowledge = [
   },
   {
     id: "why-sharedprefs",
-    keywords: ["почему sharedpreferences", "почему json", "почему не room", "почему не sqlite"],
+    keywords: ["почему sharedpreferences", "почему json", "почему не room", "почему не sqlite",
+               "room", "рум", "sqlite", "база данных", "бд", "почему без базы"],
     answer: `<p>Для объёма данных учебного проекта JSON в <code>SharedPreferences</code> проще:</p>
       <ul>
         <li>не нужен отдельный слой БД;</li>
@@ -824,6 +825,19 @@ const knowledge = [
         <li>данные полностью локальны и работают офлайн.</li>
       </ul>
       <p>Ограничение — производительность и удобство запросов при большой истории. Следующий шаг — Room.</p>`
+  },
+  {
+    id: "requirements",
+    keywords: ["какой телефон", "телефон", "устройство", "версия android", "android 7", "android 8",
+               "min sdk", "minsdk", "требования", "совместимость", "на чем запускается", "эмулятор"],
+    answer: `<p>Требования к устройству:</p>
+      <ul>
+        <li>Android 7.0 (API 24) и новее;</li>
+        <li>APK весит около 4,6 МБ;</li>
+        <li>интернет не нужен — приложение работает офлайн;</li>
+        <li>для уведомлений на Android 13+ нужно разрешение.</li>
+      </ul>
+      <p>Проверялось на эмуляторе и на реальном устройстве.</p>`
   },
   {
     id: "presentation",
@@ -926,10 +940,19 @@ function findAnswer(query) {
 
   for (const item of knowledge) {
     let score = 0;
+    const words = new Set(q.split(" "));
     for (const keyword of item.keywords) {
       const k = normalize(keyword);
-      if (k && q.includes(k)) {
+      if (!k) continue;
+      if (q.includes(k)) {
         score += 2 + Math.min(k.length, 18) / 10 + (k.includes(" ") ? 1 : 0);
+        continue;
+      }
+      // Неполное совпадение: считаем долю слов фразы, найденных в вопросе.
+      const parts = k.split(" ").filter(Boolean);
+      if (parts.length > 1) {
+        const cover = parts.filter(part => words.has(part)).length / parts.length;
+        if (cover >= 0.6) score += cover * 1.4;
       }
     }
     if (score > bestScore) {
