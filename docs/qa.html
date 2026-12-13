@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АвтоКонтроль · Q&A по проекту</title>
+<style>
+  :root {
+    --navy: #0B1220;
+    --navy-2: #123B5C;
+    --blue: #2563EB;
+    --blue-2: #1D4ED8;
+    --blue-soft: #EAF1FF;
+    --red: #CA0F3E;
+    --ink: #16202A;
+    --muted: #66788C;
+    --line: #E7EEF7;
+    --surface: #FFFFFF;
+    --canvas: #F6F8FC;
+    --soft: #F1F5FB;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 12% 5%, rgba(37, 99, 235, 0.10), transparent 32%),
+      radial-gradient(circle at 92% 92%, rgba(0, 44, 92, 0.10), transparent 34%),
+      linear-gradient(135deg, #FAFBFE 0%, #EEF3FF 100%);
+    color: var(--ink);
+    font-family: Arial, "Segoe UI", sans-serif;
+  }
+
+  .app {
+    width: min(1180px, 100%);
+    height: min(860px, calc(100vh - 48px));
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid rgba(0, 44, 92, 0.07);
+    border-radius: 28px;
+    box-shadow: 0 24px 70px rgba(0, 44, 92, 0.16);
+  }
+
+  /* ---------- sidebar ---------- */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 26px 22px 20px;
+    color: #fff;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(37, 99, 235, 0.30), transparent 40%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .brand-icon {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 15px;
+    background: rgba(255,255,255,0.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  .brand-icon svg { width: 26px; height: 26px; }
+
+  .brand strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: 0.01em;
+  }
+
+  .brand span {
+    display: block;
+    margin-top: 3px;
+    color: rgba(255,255,255,0.62);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sidebar-intro {
+    padding: 14px 15px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.76);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .sidebar-intro b { color: #fff; font-weight: 700; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 2px 10px;
+    color: rgba(255,255,255,0.55);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section-label::before {
+    content: "";
+    width: 18px;
+    height: 3px;
+    border-radius: 3px;
+    background: #FF6B81;
+  }
+
+  .questions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.22) transparent;
+  }
+
+  .question {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 11px;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.86);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: 160ms ease;
+  }
+
+  .question:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.20);
+    transform: translateY(-1px);
+  }
+
+  .question:active { transform: translateY(0); }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    font-size: 11px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.52);
+  }
+
+  .sidebar-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    color: rgba(255,255,255,0.86);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .sidebar-footer a:hover { color: #fff; text-decoration: underline; }
+
+  /* ---------- chat ---------- */
+  .chat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--canvas);
+  }
+
+  .chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 26px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(12px);
+  }
+
+  .header-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 1px solid #DCE7F7;
+    border-radius: 999px;
+    background: #F4F8FF;
+    color: var(--blue-2);
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  }
+
+  .clear-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  .clear-btn:hover { color: var(--blue-2); }
+
+  .messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px 28px 20px;
+    background:
+      radial-gradient(circle at 95% 5%, rgba(37,99,235,0.05), transparent 28%),
+      linear-gradient(180deg, #F9FBFF 0%, #F3F7FD 100%);
+    scrollbar-width: thin;
+    scrollbar-color: #C8D6EA transparent;
+  }
+
+  .msg {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 16px;
+    animation: rise 220ms ease both;
+  }
+
+  .msg.user { flex-direction: row-reverse; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(11,18,32,0.18);
+  }
+
+  .msg.user .avatar {
+    background: linear-gradient(135deg, var(--blue), var(--blue-2));
+    font-size: 10px;
+  }
+
+  .bubble {
+    max-width: min(76%, 680px);
+    padding: 12px 15px;
+    border: 1px solid var(--line);
+    border-radius: 18px 18px 18px 6px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(0,44,92,0.045);
+    color: #263241;
+    font-size: 13.5px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .msg.user .bubble {
+    border: 0;
+    border-radius: 18px 18px 6px 18px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-2));
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.24);
+  }
+
+  .bubble p { margin: 0 0 8px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .bubble strong { color: var(--navy-2); }
+  .msg.user .bubble strong { color: #fff; }
+  .bubble ul, .bubble ol { margin: 7px 0 0 18px; padding: 0; }
+  .bubble li { margin: 3px 0; }
+  .bubble code {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--soft);
+    color: var(--navy-2);
+    font-family: Consolas, monospace;
+    font-size: 12px;
+  }
+  .bubble a { color: var(--blue-2); font-weight: 700; text-decoration: none; }
+  .bubble a:hover { text-decoration: underline; }
+
+  .meta {
+    display: block;
+    margin-top: 7px;
+    color: #94A3B8;
+    font-size: 9.5px;
+  }
+
+  .typing {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    height: 18px;
+  }
+
+  .typing i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #8EA4BF;
+    animation: blink 1s infinite ease-in-out;
+  }
+
+  .typing i:nth-child(2) { animation-delay: 0.15s; }
+  .typing i:nth-child(3) { animation-delay: 0.30s; }
+
+  @keyframes blink {
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-2px); }
+  }
+
+  .composer-wrap {
+    padding: 14px 22px 12px;
+    border-top: 1px solid var(--line);
+    background: rgba(255,255,255,0.92);
+  }
+
+  .composer {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    padding: 7px 7px 7px 16px;
+    border: 1px solid #DDE8F6;
+    border-radius: 20px;
+    background: var(--soft);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .composer:focus-within {
+    border-color: #B9D0F2;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.07);
+  }
+
+  #input {
+    flex: 1;
+    min-height: 38px;
+    max-height: 110px;
+    padding: 9px 0 8px;
+    border: 0;
+    outline: 0;
+    resize: none;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  #input::placeholder { color: #94A3B8; }
+
+  #send {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-2));
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(37,99,235,0.25);
+    transition: transform 150ms ease, opacity 150ms ease;
+  }
+
+  #send:hover { transform: translateY(-1px); }
+  #send:active { transform: translateY(0); }
+  #send:disabled { opacity: 0.45; cursor: default; transform: none; }
+  #send svg { width: 19px; height: 19px; }
+
+  .disclaimer {
+    padding: 7px 2px 0;
+    color: #94A3B8;
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
+    body { padding: 0; display: block; background: var(--canvas); }
+    .app {
+      width: 100%;
+      height: 100vh;
+      grid-template-columns: 1fr;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .sidebar {
+      max-height: 250px;
+      padding: 16px 16px 12px;
+    }
+    .brand { margin-bottom: 12px; }
+    .brand-icon { width: 38px; height: 38px; border-radius: 12px; }
+    .brand-icon svg { width: 22px; height: 22px; }
+    .brand strong { font-size: 16px; }
+    .sidebar-intro { display: none; }
+    .section-label { margin-bottom: 7px; }
+    .questions {
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      gap: 6px;
+      padding-bottom: 2px;
+    }
+    .question {
+      width: auto;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+    .sidebar-footer { display: none; }
+    .chat { min-height: 0; }
+    .chat-header { padding: 13px 16px; }
+    .header-title { font-size: 15px; }
+    .messages { padding: 18px 14px; }
+    .bubble { max-width: 84%; font-size: 13px; }
+    .composer-wrap { padding: 10px 12px 9px; }
+    .disclaimer { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M5 11l1.5-4.2A2 2 0 0 1 8.4 5.5h7.2a2 2 0 0 1 1.9 1.3L19 11" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M4 11h16v6.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V17H7.5v.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11z" stroke="white" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="7.4" cy="14.3" r="1.1" fill="white"/>
+          <circle cx="16.6" cy="14.3" r="1.1" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <strong>АвтоКонтроль</strong>
+        <span>Q&amp;A по проекту</span>
+      </div>
+    </div>
+
+    <div class="sidebar-intro">
+      <b>Локальный помощник.</b> Отвечает по текущей версии приложения: функции, архитектура, данные, история, напоминания и защита.
+    </div>
+
+    <div class="section-label">Быстрые вопросы</div>
+    <div class="questions" id="questions"></div>
+
+    <div class="sidebar-footer">
+      <a href="https://github.com/soma7000/autocontrol-android" target="_blank" rel="noreferrer">GitHub проекта ↗</a><br>
+      Приватный репозиторий · Android / Kotlin
+    </div>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-header">
+      <div class="header-title">Вопросы по проекту</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="status"><span class="status-dot"></span> офлайн</span>
+        <button class="clear-btn" id="clear" type="button">Очистить</button>
+      </div>
+    </header>
+
+    <div class="messages" id="messages" aria-live="polite"></div>
+
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Напишите вопрос по проекту..." aria-label="Вопрос"></textarea>
+        <button id="send" type="button" aria-label="Отправить">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 11.5L20 4l-4.2 16-4.1-6.2L4 11.5z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M11.7 13.8L20 4" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="disclaimer">Ответы подготовлены по текущей версии приложения. Страница работает локально и не отправляет данные в интернет.</div>
+    </div>
+  </main>
+</div>
+
+<script>
+const knowledge = [
+  {
+    id: "about",
+    keywords: ["о проекте", "что за приложение", "тема проекта", "автоконтроль", "идея проекта"],
+    answer: `<p><strong>АвтоКонтроль</strong> — Android-приложение для контроля технического состояния и обслуживания автомобиля.</p>
+      <p>Оно помогает следить за пятью регламентными работами, хранить несколько автомобилей, вести историю обслуживания и напоминать о сроках ТО.</p>
+      <p><strong>Автор:</strong> Баканов Григорий Артурович, группа 404-ИС.<br><strong>Руководитель:</strong> Кусков Ф. В.</p>`
+  },
+  {
+    id: "features",
+    keywords: ["что умеет", "возможности", "функционал", "функции", "что делает"],
+    answer: `<p>Основные возможности:</p>
+      <ul>
+        <li>дашборд с пробегом, состоянием и ближайшим ТО;</li>
+        <li>пять регламентных работ и расчёт статусов;</li>
+        <li>гараж на несколько автомобилей;</li>
+        <li>расширенный профиль автомобиля;</li>
+        <li>история обслуживания с фильтрами;</li>
+        <li>локальные напоминания о ТО;</li>
+        <li>монохромный светлый интерфейс.</li>
+      </ul>`
+  },
+  {
+    id: "screens",
+    keywords: ["экраны", "какие экраны", "activity", "активити", "навигация"],
+    answer: `<p>В приложении четыре Activity:</p>
+      <ul>
+        <li><strong>MainActivity</strong> — дашборд и регламентные работы;</li>
+        <li><strong>HistoryActivity</strong> — история обслуживания и фильтры;</li>
+        <li><strong>CarProfileActivity</strong> — профиль автомобиля;</li>
+        <li><strong>AuthorActivity</strong> — информация об авторе.</li>
+      </ul>
+      <p>Дополнительно используются bottom sheet-панели: гараж, добавление автомобиля, обновление пробега и настройка напоминания.</p>`
+  },
+  {
+    id: "stack",
+    keywords: ["стек", "технологии", "на чем написано", "kotlin", "библиотеки", "android sdk"],
+    answer: `<p>Стек проекта:</p>
+      <ul>
+        <li>Kotlin;</li>
+        <li>Android SDK 37, minSdk 24, targetSdk 34;</li>
+        <li>ViewBinding + backing property;</li>
+        <li>ConstraintLayout и LinearLayout;</li>
+        <li>ShapeDrawable и векторные иконки;</li>
+        <li>SharedPreferences + JSON;</li>
+        <li>NotificationManager;</li>
+        <li>собственный View <code>HealthRingView</code>.</li>
+      </ul>
+      <p>Используются только AndroidX и ConstraintLayout, без сторонних UI-библиотек.</p>`
+  },
+  {
+    id: "architecture",
+    keywords: ["архитектура", "структура проекта", "mvvm", "mvc", "слои", "классы", "как устроен код"],
+    answer: `<p>Архитектура разделена на три части:</p>
+      <ul>
+        <li><strong>UI:</strong> четыре Activity и bottom sheet-панели;</li>
+        <li><strong>данные:</strong> <code>Car</code>, <code>ServiceRecord</code>, <code>MaintenanceTask</code>, <code>CarStorage</code>;</li>
+        <li><strong>логика:</strong> <code>MaintenanceCatalog</code>, <code>ReminderNotifier</code>, <code>HealthRingView</code>.</li>
+      </ul>
+      <p>Формально это не MVVM: активности работают с моделями и репозиторием хранения. Для учебного проекта такого разделения достаточно; точкой роста является ViewModel и Room.</p>`
+  },
+  {
+    id: "data",
+    keywords: ["где хранятся", "хранение", "sharedpreferences", "json", "база данных", "room"],
+    answer: `<p>Все данные хранятся локально в <code>SharedPreferences</code> в формате JSON:</p>
+      <ul>
+        <li>список автомобилей;</li>
+        <li>пробег и профиль каждого автомобиля;</li>
+        <li>сроки последнего обслуживания;</li>
+        <li>история работ;</li>
+        <li>настройки напоминаний;</li>
+        <li>ID текущего автомобиля.</li>
+      </ul>
+      <p>Приложение полностью работает офлайн, без сервера и регистрации.</p>`
+  },
+  {
+    id: "health",
+    keywords: ["состояние", "как считается состояние", "процент", "health", "60%", "80%", "100%"],
+    answer: `<p>Для каждой работы считается остаток:</p>
+      <p><code>срок = последняя замена + интервал − текущий пробег</code></p>
+      <ul>
+        <li><strong>Просрочено</strong> — остаток меньше 0, баллов 0;</li>
+        <li><strong>Скоро</strong> — остаток от 0 до 4 000 км, баллов 1;</li>
+        <li><strong>В норме</strong> — остаток больше 4 000 км, баллов 2.</li>
+      </ul>
+      <p><code>Состояние = сумма баллов / 10 × 100%</code></p>
+      <p>Начальные данные Lada Vesta дают 6 из 10 баллов — это <strong>60%</strong>. После замены масла состояние становится 80%.</p>`
+  },
+  {
+    id: "works",
+    keywords: ["регламент", "работы", "интервалы", "масло", "колодки", "фильтр", "шины", "осмотр", "то"],
+    answer: `<p>В приложении пять работ:</p>
+      <ul>
+        <li>моторное масло — каждые 10 000 км;</li>
+        <li>тормозные колодки — каждые 10 000 км;</li>
+        <li>воздушный фильтр — каждые 20 000 км;</li>
+        <li>шины и сезонная замена — каждые 20 000 км;</li>
+        <li>технический осмотр — каждые 10 000 км.</li>
+      </ul>
+      <p>Интервалы заданы в <code>MaintenanceCatalog</code>.</p>`
+  },
+  {
+    id: "garage",
+    keywords: ["гараж", "добавить машину", "добавить автомобиль", "несколько автомобилей", "переключение"],
+    answer: `<p>Гараж открывается по кнопке «Гараж» на карточке автомобиля.</p>
+      <ol>
+        <li>Нажмите «Гараж».</li>
+        <li>Выберите машину из списка или нажмите «Добавить автомобиль».</li>
+        <li>Для новой машины введите название, госномер и пробег.</li>
+        <li>Нажмите «Добавить» — автомобиль станет текущим.</li>
+      </ol>
+      <p>У каждого автомобиля свои пробег, работы, профиль, история и настройки напоминаний.</p>`
+  },
+  {
+    id: "profile",
+    keywords: ["профиль", "vin", "год выпуска", "двигатель", "коробка", "топливо", "цвет"],
+    answer: `<p>Профиль автомобиля открывается из гаража по иконке карандаша.</p>
+      <p>В профиле можно хранить и редактировать:</p>
+      <ul>
+        <li>название и госномер;</li>
+        <li>год выпуска и VIN;</li>
+        <li>двигатель, КПП и топливо;</li>
+        <li>цвет;</li>
+        <li>пробег.</li>
+      </ul>
+      <p>Там же видны текущий пробег, количество записей истории и кнопка перехода в историю.</p>`
+  },
+  {
+    id: "history",
+    keywords: ["история", "журнал", "записи", "дата", "как работает история"],
+    answer: `<p>История открывается по иконке часов в шапке главного экрана.</p>
+      <p>Запись создаётся автоматически, когда вы отмечаете работу выполненной. В ней сохраняются:</p>
+      <ul>
+        <li>название работы;</li>
+        <li>дата;</li>
+        <li>пробег на момент выполнения;</li>
+        <li>привязка к автомобилю.</li>
+      </ul>
+      <p>История хранится отдельно для каждой машины, новые записи показываются сверху.</p>`
+  },
+  {
+    id: "filter",
+    keywords: ["фильтр", "фильтрация", "категория истории", "тип работ"],
+    answer: `<p>В истории есть горизонтальный фильтр по типу работ:</p>
+      <ul>
+        <li>Все;</li>
+        <li>Моторное масло;</li>
+        <li>Тормозные колодки;</li>
+        <li>Воздушный фильтр;</li>
+        <li>Шины и сезонная замена;</li>
+        <li>Технический осмотр.</li>
+      </ul>
+      <p>Если по выбранной категории записей нет, показывается отдельное пустое состояние.</p>`
+  },
+  {
+    id: "reminder",
+    keywords: ["напоминание", "напоминания", "порог", "500", "1000", "2000"],
+    answer: `<p>На главном экране есть карточка «Напоминание о ТО».</p>
+      <p>Можно включить напоминания и выбрать порог:</p>
+      <ul>
+        <li>500 км;</li>
+        <li>1 000 км;</li>
+        <li>2 000 км.</li>
+      </ul>
+      <p>Когда до работы остаётся меньше выбранного порога или она просрочена, приложение отправляет системное уведомление. Настройка хранится отдельно для каждого автомобиля.</p>`
+  },
+  {
+    id: "notifications",
+    keywords: ["уведомление", "notification", "как приходит", "разрешение", "push"],
+    answer: `<p>Используются локальные уведомления через <code>NotificationManager</code>, без push-сервера.</p>
+      <ul>
+        <li>на Android 13+ запрашивается разрешение на уведомления;</li>
+        <li>создаётся канал «Напоминания об обслуживании»;</li>
+        <li>уведомление содержит автомобиль, работу и остаток пробега;</li>
+        <li>повторно за один день оно не отправляется;</li>
+        <li>нажатие открывает приложение.</li>
+      </ul>
+      <p>Проверка выполняется при запуске, возврате в приложение, смене машины, обновлении пробега и сохранении настроек.</p>`
+  },
+  {
+    id: "mileage",
+    keywords: ["обновить пробег", "изменить пробег", "пробег", "одометр"],
+    answer: `<p>Нажмите «Обновить пробег» на главном экране.</p>
+      <p>Введите новое значение в нижней панели и нажмите «Сохранить». После этого:</p>
+      <ul>
+        <li>пересчитываются сроки всех работ;</li>
+        <li>меняются статусы и состояние;</li>
+        <li>обновляется ближайшее ТО;</li>
+        <li>проверяется напоминание.</li>
+      </ul>`
+  },
+  {
+    id: "complete",
+    keywords: ["отметить", "выполнено", "выполненной", "замена", "обслуживание"],
+    answer: `<p>Работу можно отметить двумя способами:</p>
+      <ul>
+        <li>нажать на строку работы в списке;</li>
+        <li>нажать «Отметить выполненным» в баннере ближайшей работы.</li>
+      </ul>
+      <p>Срок следующей замены сбрасывается от текущего пробега, состояние пересчитывается, а в историю добавляется новая запись.</p>`
+  },
+  {
+    id: "reset",
+    keywords: ["сбросить", "сброс", "reset", "обнулить"],
+    answer: `<p>Кнопка «Сбросить отметки» устанавливает всем работам срок от текущего пробега.</p>
+      <p>В результате все работы становятся «В норме», состояние — 100%. История при этом не удаляется.</p>`
+  },
+  {
+    id: "author",
+    keywords: ["автор", "фио", "группа", "руководитель", "кто автор"],
+    answer: `<p><strong>Студент:</strong> Баканов Григорий Артурович.<br>
+      <strong>Группа:</strong> 404-ИС.<br>
+      <strong>Руководитель:</strong> Кусков Ф. В.</p>
+      <p>Тема: «Приложение для контроля технического состояния и обслуживания автомобиля».<br>
+      Дисциплина: МДК.01.03 «Разработка мобильных приложений».</p>`
+  },
+  {
+    id: "author-screen",
+    keywords: ["об авторе", "экран автора", "аватар", "фото автора", "назад"],
+    answer: `<p>Экран «Об авторе» открывается по иконке информации в шапке.</p>
+      <p>На нём есть ФИО, группа, дисциплина, текст проекта и кнопка «Назад» с вызовом <code>finish()</code>.</p>
+      <p>AI-аватар был удалён по просьбе автора; сейчас экран начинается с информации о студенте.</p>`
+  },
+  {
+    id: "design",
+    keywords: ["дизайн", "цвета", "монохром", "стиль", "оформление"],
+    answer: `<p>Интерфейс сделан в монохромной синей палитре:</p>
+      <ul>
+        <li>тёмно-синяя hero-карточка;</li>
+        <li>светлый градиентный фон;</li>
+        <li>крупные скругления и мягкие тени;</li>
+        <li>статусы различаются тоном и заливкой;</li>
+        <li>иконки и ShapeDrawable без пёстрых цветов.</li>
+      </ul>
+      <p>Это делает интерфейс спокойнее и визуально целостнее.</p>`
+  },
+  {
+    id: "build",
+    keywords: ["собрать", "apk", "gradle", "запуск", "установить"],
+    answer: `<p>Сборка:</p>
+      <pre style="white-space:pre-wrap;background:#F1F5FB;padding:10px;border-radius:10px;font-size:12px">./gradlew assembleDebug</pre>
+      <p>APK: <code>app/build/outputs/apk/debug/app-debug.apk</code>.</p>
+      <p>Копия для скачивания: <code>docs/AutoControl-debug.apk</code>.</p>`
+  },
+  {
+    id: "testing",
+    keywords: ["тест", "тестирование", "lint", "проверка", "ошибки"],
+    answer: `<p>Проверка проекта:</p>
+      <ul>
+        <li>сборка <code>assembleDebug</code> проходит успешно;</li>
+        <li><code>lintDebug</code> проходит без ошибок;</li>
+        <li>проверены запуск, навигация, добавление машины, профиль, история, фильтры, напоминания и уведомления;</li>
+        <li>отдельных unit-тестов нет — использовалось ручное тестирование.</li>
+      </ul>`
+  },
+  {
+    id: "limitations",
+    keywords: ["что не реализовано", "ограничения", "минусы", "удаление", "поиск", "недостатки"],
+    answer: `<p>Честные ограничения текущей версии:</p>
+      <ul>
+        <li>CRUD без удаления автомобилей и записей;</li>
+        <li>нет поиска и пользовательской сортировки;</li>
+        <li>нет фото автомобиля и мультимедиа;</li>
+        <li>нет авторизации и сервера;</li>
+        <li>нет push-уведомлений;</li>
+        <li>нет Room и тёмной темы;</li>
+        <li>репозиторий на GitHub приватный.</li>
+      </ul>`
+  },
+  {
+    id: "future",
+    keywords: ["улучшить", "планы", "перспективы", "развитие", "что дальше"],
+    answer: `<p>Что можно добавить дальше:</p>
+      <ul>
+        <li>удаление автомобилей и записей;</li>
+        <li>Room вместо JSON для больших историй;</li>
+        <li>push-уведомления и облачную синхронизацию;</li>
+        <li>тёмную тему;</li>
+        <li>поиск и сортировку истории;</li>
+        <li>фото автомобиля и чеков;</li>
+        <li>публикацию в RuStore.</li>
+      </ul>`
+  },
+  {
+    id: "why-sharedprefs",
+    keywords: ["почему sharedpreferences", "почему json", "почему не room", "почему не sqlite"],
+    answer: `<p>Для объёма данных учебного проекта JSON в <code>SharedPreferences</code> проще:</p>
+      <ul>
+        <li>не нужен отдельный слой БД;</li>
+        <li>удобно хранить гараж, профили, историю и настройки;</li>
+        <li>данные полностью локальны и работают офлайн.</li>
+      </ul>
+      <p>Ограничение — производительность и удобство запросов при большой истории. Следующий шаг — Room.</p>`
+  },
+  {
+    id: "presentation",
+    keywords: ["презентация", "слайды", "сколько слайдов", "защита"],
+    answer: `<p>В презентации 11 слайдов:</p>
+      <ol>
+        <li>титульный;</li>
+        <li>о проекте;</li>
+        <li>идея и задача;</li>
+        <li>возможности;</li>
+        <li>стек технологий;</li>
+        <li>главный экран;</li>
+        <li>гараж, профиль и история;</li>
+        <li>лист контроля;</li>
+        <li>вывод;</li>
+        <li>ссылки;</li>
+        <li>спасибо за внимание.</li>
+      </ol>
+      <p>Файлы: <code>docs/АвтоКонтроль_презентация.pptx</code> и PDF.</p>`
+  },
+  {
+    id: "github",
+    keywords: ["github", "репозиторий", "ссылка на проект", "исходный код", "где код"],
+    answer: `<p>Репозиторий проекта:</p>
+      <p><a href="https://github.com/soma7000/autocontrol-android" target="_blank" rel="noreferrer">github.com/soma7000/autocontrol-android</a></p>
+      <p>Репозиторий <strong>приватный</strong>. В нём есть исходный код, APK, README, скриншоты и презентация.</p>`
+  },
+  {
+    id: "offline",
+    keywords: ["офлайн", "интернет", "сеть", "сервер", "без интернета"],
+    answer: `<p>Приложение полностью работает офлайн.</p>
+      <ul>
+        <li>данные хранятся на устройстве;</li>
+        <li>сервер не используется;</li>
+        <li>аккаунт и авторизация не нужны;</li>
+        <li>напоминания локальные, через системные уведомления.</li>
+      </ul>`
+  },
+  {
+    id: "healthring",
+    keywords: ["healthring", "круговой индикатор", "кастомный view", "кольцо состояния"],
+    answer: `<p><code>HealthRingView</code> — собственный View, который рисует круговой индикатор состояния.</p>
+      <ul>
+        <li>фоновая дорожка;</li>
+        <li>цветная дуга прогресса;</li>
+        <li>процент в центре;</li>
+        <li>подпись «Состояние»;</li>
+        <li>плавная анимация при изменении значения.</li>
+      </ul>`
+  },
+  {
+    id: "summary",
+    keywords: ["итог", "вывод", "результат", "что получилось"],
+    answer: `<p><strong>Итог:</strong> разработано Android-приложение «АвтоКонтроль» с дашбордом, гаражом, расширенным профилем, историей с фильтрами и локальными напоминаниями.</p>
+      <p>Базовые требования выполнены, ключевые средние критерии закрыты, отдельные элементы продвинутого уровня реализованы. Проект собирается, проходит lint и готов к защите.</p>`
+  }
+];
+
+const quickQuestions = [
+  "Что умеет приложение?",
+  "Как считается состояние?",
+  "Какие экраны есть?",
+  "Как устроена архитектура?",
+  "Как добавить машину?",
+  "Как работает история?",
+  "Как настроить напоминание?",
+  "Что не реализовано?"
+];
+
+const messagesEl = document.getElementById("messages");
+const questionsEl = document.getElementById("questions");
+const inputEl = document.getElementById("input");
+const sendEl = document.getElementById("send");
+const clearEl = document.getElementById("clear");
+
+const greeting = `<p>Привет! Я — локальный помощник по проекту <strong>«АвтоКонтроль»</strong>.</p>
+  <p>Задай вопрос о функциях, архитектуре, расчёте состояния, истории, напоминаниях или защите. Можно выбрать готовый вопрос слева.</p>`;
+
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[^a-zа-я0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  }[ch]));
+}
+
+function findAnswer(query) {
+  const q = normalize(query);
+  if (!q) return null;
+
+  let best = null;
+  let bestScore = 0;
+
+  for (const item of knowledge) {
+    let score = 0;
+    for (const keyword of item.keywords) {
+      const k = normalize(keyword);
+      if (k && q.includes(k)) {
+        score += 2 + Math.min(k.length, 18) / 10 + (k.includes(" ") ? 1 : 0);
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = item;
+    }
+  }
+
+  return bestScore > 0 ? best : null;
+}
+
+function nowTime() {
+  return new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+}
+
+function addMessage(role, html) {
+  const row = document.createElement("div");
+  row.className = "msg " + role;
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = role === "user" ? "Вы" : "А";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.innerHTML = html;
+
+  const meta = document.createElement("span");
+  meta.className = "meta";
+  meta.textContent = nowTime();
+  bubble.appendChild(meta);
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  messagesEl.appendChild(row);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function addTyping() {
+  const row = document.createElement("div");
+  row.className = "msg bot";
+  row.id = "typing";
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = "А";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  messagesEl.appendChild(row);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById("typing");
+  if (el) el.remove();
+}
+
+function respond(query) {
+  const answer = findAnswer(query);
+  if (answer) {
+    addMessage("bot", answer.answer);
+    return;
+  }
+
+  addMessage("bot", `<p>Не нашёл точного ответа в базе. Попробуйте спросить конкретнее:</p>
+    <ul>
+      <li>как считается состояние;</li>
+      <li>какие экраны есть;</li>
+      <li>как работает история;</li>
+      <li>как настроить напоминание;</li>
+      <li>что не реализовано.</li>
+    </ul>
+    <p>Можно переформулировать вопрос другими словами.</p>`);
+}
+
+function sendMessage(rawText) {
+  const text = (rawText || "").trim();
+  if (!text) return;
+
+  addMessage("user", `<p>${escapeHtml(text)}</p>`);
+  inputEl.value = "";
+  inputEl.style.height = "38px";
+  updateSendState();
+
+  addTyping();
+  window.setTimeout(() => {
+    removeTyping();
+    respond(text);
+  }, 420 + Math.random() * 220);
+}
+
+function updateSendState() {
+  sendEl.disabled = inputEl.value.trim().length === 0;
+}
+
+function buildQuestions() {
+  quickQuestions.forEach(q => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "question";
+    button.textContent = q;
+    button.addEventListener("click", () => sendMessage(q));
+    questionsEl.appendChild(button);
+  });
+}
+
+function resetChat() {
+  messagesEl.innerHTML = "";
+  addMessage("bot", greeting);
+}
+
+inputEl.addEventListener("input", () => {
+  inputEl.style.height = "38px";
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + "px";
+  updateSendState();
+});
+
+inputEl.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage(inputEl.value);
+  }
+});
+
+sendEl.addEventListener("click", () => sendMessage(inputEl.value));
+clearEl.addEventListener("click", resetChat);
+
+buildQuestions();
+resetChat();
+updateSendState();
+inputEl.focus();
+</script>
+</body>
+</html>
